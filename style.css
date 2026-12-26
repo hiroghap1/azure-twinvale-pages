@@ -19,6 +19,7 @@ nav:not(:hover) button:first-child svg,nav button:hover svg{stroke:#71552c}
 #hud{pointer-events:none;background:linear-gradient(#08214333,transparent 14%,transparent 79%,#09163380);text-shadow:0 1px 4px #081736}#hud button{pointer-events:auto;font-size:16px}
 #overlay,#touchMove button{touch-action:none}
 #viewZoom{position:absolute;right:2.5vw;bottom:calc(3.2vh + 54px);gap:6px;align-items:center;white-space:nowrap}
+body[data-scene=battle] #viewZoom{bottom:calc(max(12vh, 2vh + 88px) + 94px)}
 #viewZoom output{padding:.5rem .58rem;background:#081934ed;border:1px solid #bfa775;font-size:13px;min-width:5.3em;text-align:center}
 #hud #viewZoom button,#hud #touchMove button{min-width:44px;min-height:44px;padding:0 10px;font-size:15px}
 #touchMove{display:none;position:absolute;left:2.5vw;bottom:calc(3.2vh + 54px);text-align:center}
@@ -28,8 +29,10 @@ nav:not(:hover) button:first-child svg,nav button:hover svg{stroke:#71552c}
  body[data-scene=field] #keys,body[data-scene=field] #departureKeys{display:none}
 }
 @media(max-width:600px){
- body[data-scene=battle] #viewZoom{bottom:calc(3.2vh + 120px)}
  #viewZoom{right:2vw}
+}
+@media(max-width:360px){
+ body[data-scene=field]:not(.departure) #viewZoom{bottom:calc(3.2vh + 108px)}
 }
 header{position:absolute;top:2.9vh;left:2.5vw;display:flex;align-items:center;padding:7px 50px 10px 10px;background:linear-gradient(94deg,#081734f2,#0c2548bc 70%,transparent)}.seal{width:63px;height:63px;color:var(--gold);margin-right:14px}header small{font-size:14px;color:var(--gold);letter-spacing:.15em}header strong{display:block;font-weight:500;font-size:clamp(23px,2.1vw,32px);letter-spacing:.13em;margin-top:3px}
 #keys,#walk,#tray,#team,#controls,.home,#orders,#notice{position:absolute;align-items:center;gap:8px}#keys,#team{bottom:3.2vh;left:2.6vw}#keys{font:14px sans-serif;background:#071830c4;padding:10px 14px;gap:6px}kbd{color:#ffe9ac;font:15px Georgia;border:1px solid #c9be9e;padding:2px 6px;border-radius:3px}#tray,#controls{bottom:3.2vh;right:2.5vw}#walk{top:calc(3vh + 93px);left:2.5vw}#hud #walk button,.home{font-size:14px;padding:9px 13px}#hud .home{top:calc(3vh + 3px);right:calc(2.35vw + 113px);font-size:14px;height:37px;padding:0 15px}#hud #pause,#hud #special.ready,#hud button.marked{color:#142545;background:linear-gradient(#fff7d9,#eac684);font-weight:bold}
