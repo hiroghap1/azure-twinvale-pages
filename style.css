@@ -117,7 +117,7 @@ body[data-scene=leon] #overlay,body.hide #reelUI{display:none}
   box-shadow:0 3px 11px #03102f66,inset 0 0 0 3px #0b1937aa
 }
 #team button::before{
-  content:'';grid-area:1/1/4/2;height:53px;background:url(party.webp?v=9) var(--portrait) 50%/400% 100%,radial-gradient(circle,#6699c9,#153262);
+  content:'';grid-area:1/1/4/2;height:53px;background:url(party.webp?v=10) var(--portrait) 50%/400% 100%,radial-gradient(circle,#6699c9,#153262);
   border:1px solid #eed394c9;border-radius:50%
 }
 #team b{position:absolute;left:3px;bottom:4px;border:1px solid #ddb874;background:#071938;color:#ffdf96;font:600 13px/18px Georgia;text-align:center;width:19px;border-radius:50%}
