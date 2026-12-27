@@ -24,15 +24,17 @@ body[data-scene=battle] #viewZoom{bottom:calc(max(12vh, 2vh + 88px) + 94px)}
 #hud #viewZoom button,#hud #touchMove button{min-width:44px;min-height:44px;padding:0 10px;font-size:15px}
 #touchMove{display:none;position:absolute;left:2.5vw;bottom:calc(3.2vh + 54px);text-align:center}
 #touchMove div{display:flex;gap:4px;margin-top:4px}
+#touchMove button:disabled{opacity:.4}
 @media(pointer:coarse){
- body[data-scene=field]:not(.departure) #touchMove{display:block}
+ body[data-scene=field] #touchMove{display:block}
+ body[data-scene=field].departure #departureKeys{display:none}
  body[data-scene=field] #keys,body[data-scene=field] #departureKeys{display:none}
 }
 @media(max-width:600px){
  #viewZoom{right:2vw}
 }
 @media(max-width:360px){
- body[data-scene=field]:not(.departure) #viewZoom{bottom:calc(3.2vh + 108px)}
+ body[data-scene=field] #viewZoom{bottom:calc(3.2vh + 160px)}
 }
 header{position:absolute;top:2.9vh;left:2.5vw;display:flex;align-items:center;padding:7px 50px 10px 10px;background:linear-gradient(94deg,#081734f2,#0c2548bc 70%,transparent)}.seal{width:63px;height:63px;color:var(--gold);margin-right:14px}header small{font-size:14px;color:var(--gold);letter-spacing:.15em}header strong{display:block;font-weight:500;font-size:clamp(23px,2.1vw,32px);letter-spacing:.13em;margin-top:3px}
 #keys,#walk,#tray,#team,#controls,.home,#orders,#notice{position:absolute;align-items:center;gap:8px}#keys,#team{bottom:3.2vh;left:2.6vw}#keys{font:14px sans-serif;background:#071830c4;padding:10px 14px;gap:6px}kbd{color:#ffe9ac;font:15px Georgia;border:1px solid #c9be9e;padding:2px 6px;border-radius:3px}#tray,#controls{bottom:3.2vh;right:2.5vw}#walk{top:calc(3vh + 93px);left:2.5vw}#hud #walk button,.home{font-size:14px;padding:9px 13px}#hud .home{top:calc(3vh + 3px);right:calc(2.35vw + 113px);font-size:14px;height:37px;padding:0 15px}#hud #pause,#hud #special.ready,#hud button.marked{color:#142545;background:linear-gradient(#fff7d9,#eac684);font-weight:bold}
@@ -64,12 +66,27 @@ article{display:flex;gap:2.6vw;align-items:center;position:absolute;bottom:6%;le
 #story #next.story-next-icon:hover{background:#ffdd961a}
 #story .story-next-icon #storyNextLabel{display:none}
 #story .story-next-icon #storyNextIcon{display:block;width:21px;height:21px;margin:0;stroke-width:1.8}
-#story article:has(#pledgeDocument:not([hidden])){max-height:calc(100% - 110px);overflow:auto}
-#pledgeDocument{color:#34281d;background:#ecddba;border:1px solid #ab8e59;box-shadow:inset 0 0 0 4px #dac59a;margin:12px 0 0;padding:clamp(13px,2vw,24px)}
-#pledgeDocument figcaption{font-size:clamp(18px,2.2vw,26px);font-weight:700;letter-spacing:.16em}
-#pledgeDocument blockquote{border-top:1px solid #97815c;margin:8px 0;padding-top:10px;font-size:clamp(15px,1.55vw,21px);line-height:1.65}
-#pledgeDocument .signatories{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px;font-size:clamp(14px,1.3vw,18px)}
-#pledgeDocument .signatories b{color:#8c3527;border:1px solid currentColor;padding:0 .15em;font-weight:500}
+#story #next[hidden]{display:none}
+.story-options:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.story-options button{font-size:15px;min-height:44px}
+#reliefPlan th,#evacuationRecord th,#watchlineRecord th,#fortApproachRecord th,#gateReplyRecord th,#debriefRecord th{width:20%}
+@media(max-width:600px){.story-options:not([hidden]){display:grid}}
+#story article:has(.story-paper:not([hidden])){max-height:calc(100% - 110px);overflow:auto}
+@media(max-width:600px){
+ #story article:has(.story-paper:not([hidden])):has(#face:not([hidden])){
+  overflow:visible;grid-template-rows:minmax(0,1fr) auto
+ }
+ #story article:has(.story-paper:not([hidden])):has(#face:not([hidden])) #words{min-height:0;overflow:auto}
+}
+.story-paper{color:#34281d;background:#ecddba;border:1px solid #ab8e59;box-shadow:inset 0 0 0 4px #dac59a;margin:12px 0 0;padding:clamp(13px,2vw,24px)}
+.story-paper figcaption,.story-paper caption{font-size:clamp(18px,2.2vw,26px);font-weight:700;letter-spacing:.16em}
+.story-paper blockquote{border-top:1px solid #97815c;margin:8px 0;padding-top:10px;font-size:clamp(15px,1.55vw,21px);line-height:1.65}
+.story-paper .signatories{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px;font-size:clamp(14px,1.3vw,18px)}
+.story-paper .signatories b{color:#8c3527;border:1px solid currentColor;padding:0 .15em;font-weight:500}
+.story-paper table{width:100%;border-collapse:collapse;text-align:left;font-size:clamp(14px,1.5vw,19px)}
+.story-paper caption{text-align:left;margin-bottom:8px}
+.story-paper :is(th,td){border-top:1px solid #a08a66;padding:6px 8px;line-height:1.35}
+.story-paper th{font-weight:600}
 dialog{max-width:min(92vw,580px);border:1px solid #edd193;padding:30px 36px;box-shadow:inset 0 0 0 5px #0c1e3a,inset 0 0 0 6px #a49064;background:#091b36f7;color:white}dialog::backdrop{background:#04142c9c}dialog h2,dialog h3{color:var(--gold);letter-spacing:.13em}dialog p{font:16px/1.78 sans-serif;margin:.68em 0}dialog button{display:block;margin:24px auto 0}
 @media(max-width:1000px){#team{gap:4px}#team button{min-width:66px;padding:6px}#controls button,#tray button{padding:.6em}#keys{font-size:13px}#orders{top:16vh}article{left:4%;right:4%}}
 @media(max-aspect-ratio:1/1){#menu{background:linear-gradient(0deg,#041333ec,transparent 96%),url(valley.png) 65% center/cover}.brand{width:100%;left:0;top:56%}h1{font-size:14vw}#keys{display:none}#team{bottom:12vh}#face{width:86px}article{flex-wrap:wrap;padding:16px}#next{margin-left:auto}#words{min-width:61%}}
@@ -249,8 +266,11 @@ body[data-scene=leon] #overlay,body.hide #reelUI{display:none}
 body[data-scene=story]:has(#story.at-bridge) main{display:block}
 #story.at-bridge{background:none}
 #story.at-bridge .wash{background:linear-gradient(0deg,#07163296,transparent 48%),linear-gradient(#02163d9c,transparent 23%)}
-#departureKeys,body.departure #keys,body.departure #tray,
-body.departure #walk button:not(#auto,#cam,#departureRecord,#ledgerRecord){display:none}
+#departureKeys,body.departure #keys,body.departure #tray{display:none}
+body.departure #walk{max-width:95vw;flex-wrap:wrap}
+body.departure #walk button:not(#auto,#cam,#departureRecord,#ledgerRecord,#reportAdvance,#royalOrder,#proclamationAdvance,#parleyAdvance,#handoverAdvance,#reliefAdvance,#evacAdvance,#watchlineAdvance,#fortAdvance,#fortEntry){display:none}
+#hud :is(#reportAdvance,#royalOrder,#proclamationAdvance,#parleyAdvance,#handoverAdvance,#reliefAdvance,#evacAdvance,#watchlineAdvance,#fortAdvance,#fortEntry){border-color:#d3ae69;color:#ffe3a4}
+#royalOrders th{width:32%}
 body.departure #departureKeys{display:flex;position:absolute;bottom:3.2vh;left:2.6vw;align-items:center;gap:5px;font:14px sans-serif;background:#071830ce;padding:9px 12px}
 @media(max-width:600px){
  body.departure #departureKeys{display:none}
@@ -259,6 +279,6 @@ body.departure #departureKeys{display:flex;position:absolute;bottom:3.2vh;left:2
  body.departure #hud .seal{width:36px;height:36px;margin-right:10px}
  body.departure #hud header small{font-size:12px}
  body.departure #hud header strong{font-size:20px}
- body.departure #walk{position:static;margin-top:8px;flex-wrap:wrap}
+ body.departure #walk{position:static;margin-top:8px}
  #story.at-bridge #storyChapter{font-size:clamp(14px,3.7vw,17px);letter-spacing:.02em;text-wrap:balance}
 }

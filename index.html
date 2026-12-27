@@ -2,7 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>蒼穹の誓い ｜ 双橋平原</title>
-<link rel="stylesheet" href="style.css?v=12"><link rel="preload" as="image" href="valley.png">
+<link rel="stylesheet" href="style.css?v=13"><link rel="preload" as="image" href="valley.png">
 </head>
 <body data-scene="title">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><defs>
@@ -52,13 +52,13 @@
  <button data-act="zoom-far" aria-label="カメラを引く">引き</button>
  <button data-act="zoom-near" aria-label="キャラクターに寄る">寄り</button>
 </div>
-<div id="touchMove" role="group" aria-label="移動">
+<div id="touchMove" role="group" aria-label="移動用の仮想パッド">
  <button type="button" data-move="KeyW" aria-label="前へ進む">↑</button>
  <div><button type="button" data-move="KeyA" aria-label="左へ進む">←</button><button type="button" data-move="KeyS" aria-label="後ろへ進む">↓</button><button type="button" data-move="KeyD" aria-label="右へ進む">→</button></div>
 </div>
-<div id="walk" class="field"><button data-act="auto" id="auto">王城まで走る</button><button data-act="view" id="cam">俯瞰視点</button><button data-act="departure-record" id="departureRecord" hidden>記録を読む</button><button data-act="ledger-record" id="ledgerRecord" hidden>帳面を読み返す</button></div>
+<div id="walk" class="field"><button data-act="auto" id="auto">王城まで走る</button><button data-act="view" id="cam">俯瞰視点</button><button data-act="departure-record" id="departureRecord" hidden>記録を読む</button><button data-act="ledger-record" id="ledgerRecord" hidden>帳面を読み返す</button><button data-act="report" id="reportAdvance" hidden>レオンの報告を書く</button><button data-act="royal-order" id="royalOrder" hidden>王の裁定を見る</button><button data-act="proclamation" id="proclamationAdvance" hidden>使いを集める</button><button data-act="parley-advance" id="parleyAdvance" hidden>峠口伯に会いに行く</button><button data-act="handover-advance" id="handoverAdvance" hidden>関丘伯の館へ戻る</button><button data-act="relief-open" id="reliefAdvance" hidden>帰郷と避難の準備</button><button data-act="evacuation-advance" id="evacAdvance" hidden>帰郷を見届ける</button><button data-act="watchline-advance" id="watchlineAdvance" hidden>街道の持ち場へ向かう</button><button data-act="fort-advance" id="fortAdvance" hidden>関丘の砦へ向かう</button><button data-act="fort-entry" id="fortEntry" hidden>外門の知らせを聞く</button></div>
 <div id="keys" class="field"><kbd>WASD</kbd> 移動　 <kbd>Shift</kbd> 疾走　 <kbd>Space</kbd> 斬撃　 <kbd>F</kbd> 蒼月断</div>
-<div id="departureKeys" class="field"><kbd>Space</kbd> 進む・止まる　 <kbd>V</kbd> 視点　 <kbd>R</kbd> 出立をやり直す</div><div id="tray" class="field"><button data-act="leon">演武</button><button data-act="battle"><svg><use href="#cross"/></svg>模擬戦</button><button data-act="story"><svg><use href="#book"/></svg>王城へ</button></div>
+<div id="departureKeys" class="field"><kbd>WASD</kbd> 移動　 <kbd>Space</kbd> 自動移動　 <kbd>V</kbd> 視点　 <kbd>R</kbd> 出立をやり直す</div><div id="tray" class="field"><button data-act="leon">演武</button><button data-act="battle"><svg><use href="#cross"/></svg>模擬戦</button><button data-act="story"><svg><use href="#book"/></svg>王城へ</button></div>
 <div id="controls" class="battle"><button data-act="pause" id="pause">開戦</button><button data-act="speed" id="speed">1×</button><button data-act="guard" id="guard" aria-keyshortcuts="Q" aria-pressed="false" title="ガルドがその場で大盾を構え、正面からの剣と矢を軽減。もう一度押して解除。"><svg viewBox="0 0 24 27" width="17" height="20" aria-hidden="true"><path d="M12 1 22 5V12Q22 20 12 26Q2 20 2 12V5Z" stroke="currentColor" fill="none" stroke-width="1.8"/><path fill="currentColor" d="M12 5l1.7 5.2L19 12l-5.3 1.7L12 21l-1.7-7.3L5 12l5.3-1.8Z"/></svg><span id="guardLabel">防御</span><span class="shortcut"> Q</span></button><button data-act="fortify" id="fortify" aria-keyshortcuts="X" data-active="false" title="ガルドの固有技。物理ダメージ40％軽減、与ダメージ30％減。7秒間、移動と攻撃が可能。再使用20秒。">不退の盾 X</button><button data-act="special" id="special" aria-keyshortcuts="F" title="レオンの必殺剣。敵将の詠唱中に使うと詠唱を中断できます。再使用まで9秒。">蒼月断</button><button data-act="battle">再戦</button></div>
 <div id="team" class="battle"></div><button class="home" data-act="home">題名へ</button>
 <div id="notice" role="status"></div>
@@ -95,11 +95,123 @@
 </div>
 <article><div id="face" aria-hidden="true" hidden></div><div id="words" aria-live="polite" aria-atomic="true">
  <div id="speaker" hidden></div><div id="line"></div>
- <figure id="pledgeDocument" hidden>
+ <figure id="pledgeDocument" class="story-paper" hidden>
   <figcaption>誓約書</figcaption>
   <blockquote>両家の兵を率いて王都に赴き、国王に退位を求める。<br>王兄レオン殿下を王に推戴する。</blockquote>
   <div class="signatories"><span>峠口伯 <b>印</b></span><span>関丘伯 <b>印</b></span></div>
  </figure>
+ <figure id="leonReport" class="story-paper" hidden>
+  <figcaption>レオンの報告</figcaption>
+  <blockquote>蔵の麦が砦への道と集結地へ分かれるのを確かめました。関丘伯は戦時の兵糧代が戻らぬと述べました。上瀬伯から預かった誓約書には、両伯が兵を伴い、陛下に退位を迫ると記されています。</blockquote>
+  <div class="signatories">王兄　レオン</div>
+ </figure>
+ <figure id="galdReport" class="story-paper" hidden>
+  <figcaption>ガルドの報告</figcaption>
+  <blockquote>二台の荷車が分岐で別の道を行くのを見届けました。街道の休み場で、上瀬伯が誓約書を殿下に手渡すところに立ち会いました。</blockquote>
+  <div class="signatories">王兄付護衛長　ガルド</div>
+ </figure>
+ <figure id="sealReview" class="story-paper" hidden>
+  <table>
+   <caption>両伯の印の照合</caption>
+   <thead><tr><th scope="col">誓約書の印</th><th scope="col">王都の書状の控え</th></tr></thead>
+   <tbody><tr><th scope="row">峠口伯</th><td>一致</td></tr><tr><th scope="row">関丘伯</th><td>一致</td></tr></tbody>
+  </table>
+ </figure>
+ <figure id="royalOrders" class="story-paper" hidden>
+  <table>
+   <caption>王命</caption>
+   <tbody>
+    <tr><th scope="row">両伯へ</th><td>召喚に応じ、集めた兵を解くこと。</td></tr>
+    <tr><th scope="row">王兄へ</th><td>王家の兵を預ける。両伯が命に従わぬ場合は、身柄を取ること。</td></tr>
+    <tr><th scope="row">集められた兵へ</th><td>期限までに武器を置けば、帰郷を許す。</td></tr>
+    <tr><th scope="row">街道と峠</th><td>村への麦の輸送を続け、峠の守備を引き継ぐこと。</td></tr>
+   </tbody>
+  </table>
+ </figure>
+ <figure id="proclamationDocument" class="story-paper" hidden>
+  <figcaption>街道の告示</figcaption>
+  <blockquote>王兄レオンは、自分の旗を掲げることも、自分の名で兵を集めることも許していない。<br>峠口伯と関丘伯は召喚に応じ、集めた兵を解くこと。期限までに武器を置いた者には帰郷を許す。</blockquote>
+  <div class="signatories">王命を読み上げた者　王兄 レオン</div>
+ </figure>
+ <figure id="parleyDocument" class="story-paper" hidden>
+  <figcaption>会見で示した王命</figcaption>
+  <blockquote>峠口伯は王の召喚に応じ、集めた兵を解くこと。<br>期限までに武器を置いた者には、帰郷を許す。</blockquote>
+ </figure>
+ <figure id="handoverDocument" class="story-paper" hidden>
+  <figcaption>蔵の引き渡しの控え</figcaption>
+  <blockquote>共同の蔵を関丘伯から王の使いに引き渡した。受け取ったのは蔵の鍵と、兵糧の出入りを記した帳面。</blockquote>
+  <div class="signatories">受領　王の使い</div>
+ </figure>
+ <figure id="fortReportDocument" class="story-paper" hidden>
+  <figcaption>街道の見張りの報告</figcaption>
+  <blockquote>峠口伯とその兵が関丘の砦へ入った。そのあと、砦の門が閉じた。</blockquote>
+ </figure>
+ <figure id="reliefPlan" class="story-paper" hidden>
+  <table>
+   <caption>帰郷と避難の準備</caption>
+   <tbody>
+    <tr><th scope="row">帰郷</th><td>ガルドが休み場で届け出を確かめ、道標から村へ案内する。</td></tr>
+    <tr><th scope="row">避難</th><td>リゼが井戸と宿に残る人を集め、セラが歩けない人を診る。</td></tr>
+   </tbody>
+  </table>
+ </figure>
+ <figure id="evacuationRecord" class="story-paper" hidden>
+  <table>
+   <caption>帰郷の見送りと宿場の避難</caption>
+   <tbody>
+    <tr><th scope="row">帰郷</th><td>ガルドは最後の組が道標を過ぎ、村道に入るまで見届けた。</td></tr>
+    <tr><th scope="row">避難</th><td>リゼとセラは井戸と宿の人々を畑沿いの道へ送り、人数を確かめた。</td></tr>
+   </tbody>
+  </table>
+ </figure>
+ <figure id="watchlineRecord" class="story-paper" hidden>
+  <table>
+   <caption>街道の持ち場と退避の確認</caption>
+   <tbody>
+    <tr><th scope="row">持ち場</th><td>レオンとガルドは分かれ道に残り、宿場へ戻る道を空けた。</td></tr>
+    <tr><th scope="row">退避</th><td>白布の合図の後、リゼとセラが林の入口で全員の到着を確認したと報告。</td></tr>
+   </tbody>
+  </table>
+ </figure>
+ <figure id="fortApproachRecord" class="story-paper" hidden>
+  <table>
+   <caption>関丘の砦前の記録</caption>
+   <tbody>
+    <tr><th scope="row">門</th><td>正面の木の門は閉まっている。</td></tr>
+    <tr><th scope="row">見張り</th><td>門を挟む二つの塔に一人ずつ見えた。</td></tr>
+    <tr><th scope="row">帰路</th><td>曲がり角の道標から宿場へ戻れる。</td></tr>
+   </tbody>
+  </table>
+ </figure>
+ <figure id="gateReplyRecord" class="story-paper" hidden>
+  <table>
+   <caption>関丘の砦で交わした伝言</caption>
+   <tbody>
+    <tr><th scope="row">伝言</th><td>レオンは王の使いと名乗り、兵の解散と王の召しに応じることを求めた。</td></tr>
+    <tr><th scope="row">返答</th><td>峠口伯は門を開けず、兵を解かず、王都へも出向かないと見張りを通じて返した。</td></tr>
+   </tbody>
+  </table>
+ </figure>
+ <figure id="debriefRecord" class="story-paper" hidden>
+  <table>
+   <caption>帰着後の報告</caption>
+   <tbody>
+    <tr><th scope="row">砦</th><td>門は閉じ、外から二人の見張りを確認。峠口伯の返答は見張りから聞いた。</td></tr>
+    <tr><th scope="row">退避</th><td>宿場を出た人は林の入口に到着。リゼが人数を確かめ、セラが休める場所を案内した。</td></tr>
+   </tbody>
+  </table>
+ </figure>
+ <div id="reliefOptions" class="story-options" role="group" aria-label="帰郷と避難の確認" hidden>
+  <button id="reliefRoad" data-act="relief-road">帰郷の道を確かめる</button>
+  <button id="reliefLodging" data-act="relief-lodging">宿場の居場所を確かめる</button>
+  <button id="reliefSummary" data-act="relief-summary" hidden>準備をまとめる</button>
+ </div>
+ <div id="debriefOptions" class="story-options" role="group" aria-label="持ち場で聞く報告" hidden>
+  <button id="debriefFort" data-act="debrief-fort">砦の見張りについて聞く</button>
+  <button id="debriefShelter" data-act="debrief-shelter">街道の退避について聞く</button>
+  <button id="debriefSummary" data-act="debrief-summary" hidden>帰着後の報告をまとめる</button>
+  <button id="debriefArchive" data-act="debrief-archive">退避の記録を読み返す</button>
+ </div>
 </div><button data-act="next" id="next" class="story-next-icon" aria-label="次へ"><span id="storyNextLabel">次へ</span><svg id="storyNextIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></article>
 </section>
 <dialog id="guide">
@@ -118,4 +230,4 @@
 <p>V で視点を変更。R で再戦します。</p></div>
 <p id="commonHelp">H で表示の切替、Esc で戻ります。<span>会話は Enter で進みます。</span></p>
 <button data-act="help">閉じる</button></dialog>
-<script src="field.js?v=16"></script></body></html>
+<script src="field.js?v=17"></script></body></html>
