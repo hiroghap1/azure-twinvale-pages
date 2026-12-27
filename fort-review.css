@@ -3,15 +3,24 @@ body[data-fort-review]{--review-ink:#101b25;--review-ivory:#f6ecd7;--review-gold
  position:absolute;z-index:5;top:max(16px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));
  display:flex;align-items:center;gap:9px;width:auto;
 }
-#editionLinks a,#editionLinks button,#fortArrival button{
+#editionLinks a,#editionLinks button,#fortArrival button,#fortContext summary{
  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
  padding:0 14px;border:1px solid #c8b07a9c;border-radius:3px;
  background:#101b25ed;color:var(--review-ivory);box-shadow:0 3px 14px #080f1866;
  font:600 14px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap;letter-spacing:.02em;
  clip-path:none;text-shadow:none;transform:none;
 }
+#fortContext summary{cursor:pointer;list-style:none}
+#fortContext summary::-webkit-details-marker{display:none}
+.fort-context-body{
+ position:absolute;right:0;top:calc(100% + 8px);width:min(430px,92vw);box-sizing:border-box;
+ max-height:55vh;overflow:auto;padding:14px 16px;border:1px solid #b59b6c;border-radius:3px;
+ background:#101b25fa;color:var(--review-ivory);font:14px/1.65 system-ui,sans-serif;
+}
+.fort-context-body p{margin:0}
+.fort-context-body p+p{margin-top:10px}
 #editionLinks button::before,#editionLinks button::after{display:none}
-#editionLinks :is(a,button):hover,#fortArrival button:hover{background:#242f39;color:#fff}
+#editionLinks :is(a,button,summary):hover,#fortArrival button:hover{background:#242f39;color:#fff}
 body[data-fort-review] :is(#storyHeading .quit,#sys,#hud header,#viewZoom,#hud .home,#departureKeys){display:none}
 body[data-fort-review] #storyHeading{inset:max(21px,env(safe-area-inset-top)) auto auto 4vw}
 body[data-fort-review] #storyHeading .chapter{
@@ -31,7 +40,7 @@ body[data-fort-review] #story article{
 }
 body[data-fort-review] #story #words{min-width:0;padding:0}
 body[data-fort-review] #story #face{
- width:96px;border:0;border-radius:2px;
+ width:96px;border:1px solid #d7b779;border-radius:50%;
  box-shadow:0 0 0 1px #debf8c77,0 4px 10px #080e1a94;
  background-color:#253352;
 }
@@ -61,7 +70,8 @@ body[data-fort-review="court"] :is(#walk,#touchMove){display:none}
 #fortArrival p{font:15px/1.55 system-ui,sans-serif;margin:6px 0 12px;color:#f4e9d3}
 #fortArrival button{border-color:#c8b07a68;box-shadow:none}
 @media(max-width:650px){
- #editionLinks{right:4vw}
+ #editionLinks{right:4vw;gap:6px}
+ #editionLinks :is(a,button,summary){padding-inline:9px;font-size:13px}
  body[data-fort-review] #storyHeading{top:max(70px,calc(env(safe-area-inset-top) + 54px))}
  body[data-fort-review] #storyHeading .chapter{font-size:14px;padding:7px 22px 7px 9px}
  body[data-fort-review] #story article{
