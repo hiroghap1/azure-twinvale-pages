@@ -1,0 +1,84 @@
+body[data-fort-review]{--review-ink:#101b25;--review-ivory:#f6ecd7;--review-gold:#d3b479}
+#editionLinks{
+ position:absolute;z-index:5;top:max(16px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));
+ display:flex;align-items:center;gap:9px;width:auto;
+}
+#editionLinks a,#editionLinks button,#fortArrival button{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ padding:0 14px;border:1px solid #c8b07a9c;border-radius:3px;
+ background:#101b25ed;color:var(--review-ivory);box-shadow:0 3px 14px #080f1866;
+ font:600 14px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap;letter-spacing:.02em;
+ clip-path:none;text-shadow:none;transform:none;
+}
+#editionLinks button::before,#editionLinks button::after{display:none}
+#editionLinks :is(a,button):hover,#fortArrival button:hover{background:#242f39;color:#fff}
+body[data-fort-review] :is(#storyHeading .quit,#sys,#hud header,#viewZoom,#hud .home,#departureKeys){display:none}
+body[data-fort-review] #storyHeading{inset:max(21px,env(safe-area-inset-top)) auto auto 4vw}
+body[data-fort-review] #storyHeading .chapter{
+ background:linear-gradient(90deg,#101b25eb,#101b25a1 88%,#101b2500);
+ border-left:2px solid var(--review-gold);padding:10px 32px 10px 13px;
+ color:var(--review-ivory);font-size:17px;letter-spacing:.065em;
+}
+body[data-fort-review] #story .wash{
+ pointer-events:none;background:linear-gradient(0deg,#09121da6,transparent 48%),linear-gradient(180deg,#09121d66,transparent 23%)
+}
+body[data-fort-review] #story article{
+ width:min(860px,92vw);inset:auto 0 max(4.2vh,env(safe-area-inset-bottom));margin:auto;box-sizing:border-box;
+ gap:19px;min-height:126px;padding:16px 20px;align-items:center;
+ background:linear-gradient(108deg,#0d1823f7 10%,#192633f5 67%,#111c27fa);
+ border:1px solid #b59b6c;border-top-color:#e1c18a;border-radius:3px;
+ box-shadow:0 7px 32px #07101998,inset 0 0 0 3px #141e28;
+}
+body[data-fort-review] #story #words{min-width:0;padding:0}
+body[data-fort-review] #story #face{
+ width:96px;border:0;border-radius:2px;
+ box-shadow:0 0 0 1px #debf8c77,0 4px 10px #080e1a94;
+ background-color:#253352;
+}
+body[data-fort-review] #story #speaker{
+ font-size:17px;letter-spacing:.10em;margin:0 0 5px;padding-bottom:4px;
+ color:#f5dca7;border-bottom-color:#d9b57547;
+}
+body[data-fort-review] #story #line{font-size:clamp(17px,1.55vw,21px);line-height:1.65;color:#fff6e5}
+body[data-fort-review] #story #next:not(.story-next-icon){
+ min-height:44px;padding:0 11px;border-radius:2px;letter-spacing:.02em;font-size:14px;
+}
+body[data-fort-review] #walk{
+ position:absolute;top:auto;right:max(4vw,env(safe-area-inset-right));left:auto;
+ bottom:max(4.2vh,env(safe-area-inset-bottom));margin:0;
+}
+body[data-fort-review] #walk button:not(#auto){display:none}
+body[data-fort-review] #walk #auto{min-height:44px;background:#13212cf2}
+body[data-fort-review] #touchMove{bottom:max(4.2vh,env(safe-area-inset-bottom))}
+body[data-fort-review="court"] :is(#walk,#touchMove){display:none}
+#fortArrival{
+ z-index:3;position:absolute;box-sizing:border-box;left:4vw;bottom:max(4.2vh,env(safe-area-inset-bottom));
+ width:min(92vw,400px);padding:17px 18px;
+ background:linear-gradient(120deg,#0d1823f5,#192633ee);
+ border:1px solid #b59b6c;border-radius:3px;box-shadow:0 7px 32px #0710198c;
+}
+#fortArrival h1{font:600 24px/1.25 serif;margin:0;color:#f8e9ce;letter-spacing:.06em}
+#fortArrival p{font:15px/1.55 system-ui,sans-serif;margin:6px 0 12px;color:#f4e9d3}
+#fortArrival button{border-color:#c8b07a68;box-shadow:none}
+@media(max-width:650px){
+ #editionLinks{right:4vw}
+ body[data-fort-review] #storyHeading{top:max(70px,calc(env(safe-area-inset-top) + 54px))}
+ body[data-fort-review] #storyHeading .chapter{font-size:14px;padding:7px 22px 7px 9px}
+ body[data-fort-review] #story article{
+  --story-portrait-size:68px;gap:6px;padding:12px 13px 9px;min-height:132px;
+ }
+ body[data-fort-review] #story #face{
+  top:0;left:14px;width:var(--story-portrait-size);transform:translateY(-52%);
+ }
+ body[data-fort-review] #story article:has(#face:not([hidden])) #speaker{
+  padding-left:calc(var(--story-portrait-size) + 11px);min-height:26px;
+ }
+ body[data-fort-review] #story #speaker{font-size:16px}
+ body[data-fort-review] #story #line{font-size:17px;line-height:1.55;overflow-wrap:anywhere}
+ body[data-fort-review] #story #next{min-height:44px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ body[data-fort-review] #story article{min-height:100px;padding:9px 15px}
+ body[data-fort-review] #story #face{width:65px}
+ body[data-fort-review] #story #line{font-size:16px}
+}
